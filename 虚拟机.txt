@@ -1,0 +1,49 @@
+虚拟机相关配置：
+
+给服务器配置两张网卡，第一个NAT，你的服务器会把你的电脑当作路由器去上网，这时候你的电脑作为路由器就不太方便和你的服务器远程控制，第二个bridge，是把你的服务器当作一台网络里平行地位的电脑上网，但是这样你的服务器就要自己处理校园网认证这样的事情，就不太方便上网，但是因为地位平行，就比较适合远程连接
+
+
+虚拟机里输入sudo passwd root设置root用户的密码
+
+退出当前用户后重新用用户名root和你设置的密码登录
+
+虚拟机输入netplan set ethernets.ens33.dhcp4=true  netplan set ethernets.ens37.dhcp4=true
+
+ls /etc/netplan/
+
+cat /etc/netplan/xxx.yaml    yaml文件时ls显示的
+
+netplan apply运行文件
+
+ip a显示虚拟机ip地址
+
+打开本地terminal  输入ssh tangzirui@192.xxx  后面的是虚拟机地址
+
+配置ssh登录root：
+cat /etc/ssh/sshd-config  杠是下划线
+
+用vim打开后找到permitrootlogin  井号去掉 ，后面空格后面改成yes  保存退出
+
+service sshd restart
+
+
+sudo systemctl restart ssh
+
+然后直接本地运行`ssh root@127.0.0.1`  127.0.0.1代表本地地址
+
+网络问题：
+
+下载https://winscp.net/eng/download.php
+
+
+用root和ip地址登录  注意用户名就是root
+
+https://github.com/nelvko/clash-for-linux-install下载zip解压通过上述软件传到虚拟机里
+
+回到命令行输入三个命令ls /root       cd clash-for-linux-install              bash install.sh
+
+apt update     apt install unzip  （下载unzip）
+
+输入订阅地址
+
+退出重新登陆clashon
